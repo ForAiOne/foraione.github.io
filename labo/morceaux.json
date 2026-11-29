@@ -2,6 +2,16 @@
   "_mode_emploi": "Liste des morceaux du Labo. Chaque entree : titre, fichier (chemin depuis la racine du site, ex. labo/audio/mon-morceau.mp3), categorie (originaux | remasterises | riffs), date (AAAA-MM-JJ, date de mise en ligne), duree (m:ss), note (une phrase), groupe (formation d'origine), annee (annee de creation du morceau, si connue). groupe et annee forment le sous-titre affiche sous le titre. Pour retirer un morceau, supprimer son entree et le fichier.",
   "morceaux": [
     {
+      "titre": "What you hear",
+      "fichier": "labo/audio/what-you-hear.mp3",
+      "categorie": "remasterises",
+      "date": "2026-11-29",
+      "duree": "3:59",
+      "note": "moreau type d'Hélium qui vient di fin fond du garage.",
+      "groupe": "Helium",
+      "annee": "1997"
+    },
+    {
       "titre": "No future",
       "fichier": "labo/audio/no-future.mp3",
       "categorie": "originaux",
