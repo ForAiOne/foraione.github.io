@@ -959,6 +959,9 @@ footer {
     z-index: 2100;
     overflow-y: auto;
 }
+/* Le display:flex ci-dessus ecrase le [hidden] du navigateur : sans cette
+   regle, la croix met bien hidden=true mais la fenetre reste a l'ecran. */
+.godji-fond[hidden] { display: none; }
 .godji-boite {
     position: relative;
     width: 100%;
