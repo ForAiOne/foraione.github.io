@@ -573,6 +573,10 @@
         // Anciennes cles encore presentes dans un cache de morceaux.json
         const ALIAS = { originaux: ['morceaux'], remasterises: ['remixes'] };
         let morceaux = [];
+        // Position de chaque fiche dans morceaux.json : le publieur insere en TETE,
+        // donc l'ordre du fichier est l'ordre des depots (le plus recent d'abord).
+        // Il sert d'arbitre quand deux morceaux portent la meme date.
+        let ordreFichier = new Map();
         let filtre = 'tous';
         let indexCourant = -1;
 
@@ -653,14 +657,24 @@
                 .map(x => x.m);
         }
 
-        // Le morceau « nouveau » : la date de mise en ligne (m.date, AAAA-MM-JJ)
-        // la plus recente. Recalcule a chaque affichage : le badge passera tout
-        // seul au prochain morceau depose, sans rien changer ici.
+        // Le morceau « nouveau » : la date de mise en ligne (m.date, AAAA-MM-JJ) la
+        // plus recente ; a date egale, le PREMIER du fichier morceaux.json, c'est a
+        // dire le dernier depose (le publieur insere en tete). Sans cet arbitre, le
+        // badge suivait l'ordre d'affichage (trie par groupe) : quatre depots du
+        // meme jour mettaient le badge sur Helium 1997 au lieu du dernier arrive.
+        // Recalcule a chaque affichage : le badge passera tout seul au prochain morceau.
         function lePlusRecent() {
             let recent = null;
             morceaux.forEach(m => {
                 if (!m.date) return;
-                if (!recent || String(m.date) > String(recent.date)) recent = m;
+                if (!recent) { recent = m; return; }
+                const d = String(m.date), rd = recent.date ? String(recent.date) : '';
+                if (d > rd) { recent = m; return; }
+                if (d === rd) {
+                    const pos = ordreFichier.has(m) ? ordreFichier.get(m) : Infinity;
+                    const posR = ordreFichier.has(recent) ? ordreFichier.get(recent) : Infinity;
+                    if (pos < posR) recent = m;
+                }
             });
             return recent;
         }
@@ -764,8 +778,13 @@
 
         fetch(LISTE, { cache: 'no-store' })
             .then(r => r.ok ? r.json() : { morceaux: [] })
-            .then(d => { morceaux = trier((d && d.morceaux) || []); afficher(); signalerNouveau(); })
-            .catch(() => { morceaux = []; afficher(); });
+            .then(d => {
+                const brut = (d && d.morceaux) || [];
+                ordreFichier = new Map(brut.map((m, i) => [m, i]));
+                morceaux = trier(brut);
+                afficher(); signalerNouveau();
+            })
+            .catch(() => { morceaux = []; ordreFichier = new Map(); afficher(); });
     </script>
 
 
