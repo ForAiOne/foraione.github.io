@@ -5,6 +5,12 @@
     {
       "date": "2026-12-12",
       "type": "labo",
+      "texte": "Nouveau morceau dans Le Labo : When she cries",
+      "url": "labo.html"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "labo",
       "texte": "Nouveau morceau dans Le Labo : That's What You're For Me",
       "url": "labo.html"
     },

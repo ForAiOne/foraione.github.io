@@ -2,6 +2,16 @@
   "_mode_emploi": "Liste des morceaux du Labo. Chaque entree : titre, fichier (chemin depuis la racine du site, ex. labo/audio/mon-morceau.mp3), categorie (originaux | remasterises | riffs), date (AAAA-MM-JJ, date de mise en ligne), duree (m:ss), note (une phrase), groupe (formation d'origine), annee (annee de creation du morceau, si connue). groupe et annee forment le sous-titre affiche sous le titre. Pour retirer un morceau, supprimer son entree et le fichier.",
   "morceaux": [
     {
+      "titre": "When she cries",
+      "fichier": "labo/audio/when-she-cries.mp3",
+      "categorie": "remasterises",
+      "date": "2026-12-12",
+      "duree": "3:42",
+      "note": "Morceau créé par Jérôme qui n'a jamais été joué en concert à la fin de No Mug. Paroles travaillées à l'époque avec l'assistante anglaise du lycée Victor Hugo à Château-Gontier.",
+      "groupe": "Jérome",
+      "annee": "1995"
+    },
+    {
       "titre": "That's What You're For Me",
       "fichier": "labo/audio/that-s-what-you-re-for-me.mp3",
       "categorie": "remasterises",
