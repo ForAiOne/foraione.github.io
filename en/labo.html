@@ -150,6 +150,12 @@
             margin: 26px 0 10px;
         }
         .groupe-titre:first-child { margin-top: 0; }
+        /* Les annees d'un meme groupe, cote a cote (« 1997 1996 Helium »). */
+        .groupe-annees {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+        }
         .groupe-annee {
             font-family: var(--font-head);
             font-weight: 700;
@@ -594,28 +600,47 @@
             return [m.groupe || '', m.annee || ''].filter(Boolean).join(' · ');
         }
 
-        // En-tete de periode : annee + formation, pose UNE fois, au-dessus des
-        // morceaux du meme groupe et de la meme annee.
+        // En-tete de groupe : les annees de ses morceaux cote a cote, puis la
+        // formation, pose UNE fois au-dessus de tous les morceaux du groupe.
         function clePeriode(m) {
-            return (m.groupe || '') + '|' + (m.annee || '');
+            return m.groupe || '';
         }
-        function entetePeriode(m) {
+        // Annees du groupe dans l'ordre d'affichage (liste deja triee), sans doublon.
+        function anneesDuGroupe(liste, groupe) {
+            const vues = [];
+            liste.forEach(m => {
+                if ((m.groupe || '') !== groupe) return;
+                const a = m.annee || '—';
+                if (vues.indexOf(a) === -1) vues.push(a);
+            });
+            return vues.length ? vues : ['—'];
+        }
+        function entetePeriode(groupe, annees) {
             return '<div class="groupe-titre">' +
-                '<span class="groupe-annee">' + (m.annee || '—') + '</span>' +
-                '<span class="groupe-nom">' + (m.groupe || SANS_PERIODE) + '</span>' +
+                '<span class="groupe-annees">' +
+                    annees.map(a => '<span class="groupe-annee">' + a + '</span>').join('') +
+                '</span>' +
+                '<span class="groupe-nom">' + (groupe || SANS_PERIODE) + '</span>' +
                 '<span class="groupe-trait"></span>' +
                 '</div>';
         }
 
-        // Ordre d'affichage : annee de creation, de la plus recente a la plus ancienne.
-        // Un morceau sans annee (depot pas encore date) passe en tete plutot que
-        // de se retrouver au bas de la liste, sous les plus anciens.
+        // Ordre d'affichage : les morceaux d'un meme groupe restent ensemble, et
+        // les groupes se rangent d'apres leur annee la plus recente (decroissante).
+        // A l'interieur d'un groupe : annee decroissante. Un groupe sans annee
+        // (depot pas encore date) passe en tete plutot que sous les plus anciens.
         // Tri stable : a annee egale, l'ordre du fichier morceaux.json est garde.
         function trier(liste) {
             const rang = m => { const a = parseInt(m.annee, 10); return isNaN(a) ? Infinity : a; };
+            const rangGroupe = new Map();
+            liste.forEach(m => {
+                const g = m.groupe || '';
+                const r = rang(m);
+                if (!rangGroupe.has(g) || rangGroupe.get(g) < r) rangGroupe.set(g, r);
+            });
             return liste
-                .map((m, i) => ({ m, i }))
-                .sort((a, b) => (rang(b.m) - rang(a.m)) || (a.i - b.i))
+                .map((m, i) => ({ m, i, rg: rangGroupe.get(m.groupe || '') }))
+                .sort((a, b) => (b.rg - a.rg) || (rang(b.m) - rang(a.m)) || (a.i - b.i))
                 .map(x => x.m);
         }
 
@@ -669,7 +694,7 @@
                 const i = morceaux.indexOf(m);
                 if (clePeriode(m) !== periodeCourante) {
                     periodeCourante = clePeriode(m);
-                    zoneListe.insertAdjacentHTML('beforeend', entetePeriode(m));
+                    zoneListe.insertAdjacentHTML('beforeend', entetePeriode(periodeCourante, anneesDuGroupe(visibles, periodeCourante)));
                 }
                 const d = document.createElement('div');
                 d.className = 'morceau' + (i === indexCourant ? ' en-lecture' : '');
