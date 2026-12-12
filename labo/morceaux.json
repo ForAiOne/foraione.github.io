@@ -2,6 +2,16 @@
   "_mode_emploi": "Liste des morceaux du Labo. Chaque entree : titre, fichier (chemin depuis la racine du site, ex. labo/audio/mon-morceau.mp3), categorie (originaux | remasterises | riffs), date (AAAA-MM-JJ, date de mise en ligne), duree (m:ss), note (une phrase), groupe (formation d'origine), annee (annee de creation du morceau, si connue). groupe et annee forment le sous-titre affiche sous le titre. Pour retirer un morceau, supprimer son entree et le fichier.",
   "morceaux": [
     {
+      "titre": "That's What You're For Me",
+      "fichier": "labo/audio/that-s-what-you-re-for-me.mp3",
+      "categorie": "remasterises",
+      "date": "2026-12-12",
+      "duree": "2:32",
+      "note": "Chanson ambiance rock des années 1990",
+      "groupe": "No Mug",
+      "annee": "1993"
+    },
+    {
       "titre": "What you hear",
       "fichier": "labo/audio/what-you-hear.mp3",
       "categorie": "remasterises",
