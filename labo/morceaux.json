@@ -2,6 +2,16 @@
   "_mode_emploi": "Liste des morceaux du Labo. Chaque entree : titre, fichier (chemin depuis la racine du site, ex. labo/audio/mon-morceau.mp3), categorie (originaux | remasterises | riffs), date (AAAA-MM-JJ, date de mise en ligne), duree (m:ss), note (une phrase), groupe (formation d'origine), annee (annee de creation du morceau, si connue). groupe et annee forment le sous-titre affiche sous le titre. Pour retirer un morceau, supprimer son entree et le fichier.",
   "morceaux": [
     {
+      "titre": "One Trip",
+      "fichier": "labo/audio/one-trip.mp3",
+      "categorie": "remasterises",
+      "date": "2026-12-12",
+      "duree": "2:46",
+      "note": "Intro mélodique avec un refrain puissant, chanson d'intro des concerts d'HELIUM.",
+      "groupe": "HELIUM",
+      "annee": "1997"
+    },
+    {
       "titre": "When she cries",
       "fichier": "labo/audio/when-she-cries.mp3",
       "categorie": "remasterises",
