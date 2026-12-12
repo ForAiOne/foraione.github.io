@@ -121,6 +121,15 @@
 
         formulaire = document.createElement('form');
         formulaire.noValidate = true;
+        // Repli sans JS (et sans fetch) : le formulaire sait ou partir tout seul.
+        formulaire.action = SERVICE;
+        formulaire.method = 'post';
+
+        // Langue de la page, lue par le service pour sa reponse.
+        var champLangue = document.createElement('input');
+        champLangue.type = 'hidden';
+        champLangue.name = 'langue';
+        champLangue.value = LANGUE;
 
         function champ(nom, etiquette, element) {
             var bloc = document.createElement('div');
@@ -204,6 +213,7 @@
         actions.appendChild(boutonEnvoi);
 
         formulaire.appendChild(duo1);
+        formulaire.appendChild(champLangue);
         formulaire.appendChild(champ('nature', T.nature, nature));
         formulaire.appendChild(champ('message', T.correction, message));
         formulaire.appendChild(duo2);
@@ -312,10 +322,26 @@
             boutonEnvoi.textContent = T.envoyer;
             afficherEtat((res.charge && res.charge.message) || T.panne, 'erreur');
         }).catch(function () {
+            // Blocage cote navigateur (PNA quand le visiteur a Tailscale installe,
+            // ou reseau coupe) : le fetch ne part pas. On repart en envoi NATIF,
+            // une navigation n'etant pas soumise a cette restriction, et le
+            // visiteur arrive sur la page de confirmation du service.
+            // Meme parade que abonnement.js.
+            envoyerNativement();
+        });
+    }
+
+    // Repli : soumission native du formulaire (le service repond par sa page HTML).
+    function envoyerNativement() {
+        afficherEtat(T.envoi, 'attente');
+        boutonEnvoi.disabled = true;
+        try {
+            HTMLFormElement.prototype.submit.call(formulaire);
+        } catch (err) {
             boutonEnvoi.disabled = false;
             boutonEnvoi.textContent = T.envoyer;
             afficherEtat(T.panne, 'erreur');
-        });
+        }
     }
 
     /* --- Branchement des liens [data-godji] ------------------------------ */
