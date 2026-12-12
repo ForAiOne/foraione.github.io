@@ -642,10 +642,6 @@
     "fr": "Avant-propos",
     "en": "Foreword"
    },
-   "0b2929c360e6": {
-    "fr": "Petit avertissement : c'est ma version de l'histoire, rien d'officiel. Mes souvenirs sont parfois un peu flous, donc y'a sûrement des erreurs : des dates, des noms écorchés, des photos au mauvais endroit, des anecdotes un peu arrangées. Alors ne m'en veuillez pas, c'est fait avec le cœur ! Et si je me suis planté, dites-le-moi, on corrigera ça. Godji s'occupe des modifs, il a promis (enfin, je lui ai promis pour lui 😄).",
-    "en": "Small warning: this is my version of the story, nothing official. My memories are sometimes a bit blurry, so there are surely mistakes: wrong dates, misspelled names, photos in the wrong place, anecdotes slightly arranged. So don't hold it against me, it's done with heart! And if I got it wrong, tell me, we'll fix it. Godji takes care of the changes, he promised (well, I promised him on his behalf 😄)."
-   },
    "f0831de3180b": {
     "fr": "Godji",
     "en": "Godji"
@@ -661,6 +657,10 @@
    "db9d0b92747b": {
     "fr": "🤘",
     "en": "🤘"
+   },
+   "88dd43a5867f": {
+    "fr": "Pour les erreurs, les dates, des noms écorchés, des photos au mauvais endroit, des anecdotes un peu arrangées. Demandez à Godji. Il s'occupe de tout.",
+    "en": "For mistakes, dates, misspelled names, photos in the wrong place, anecdotes slightly arranged. Ask Godji. He takes care of everything."
    }
   },
   "histoire.html": {
