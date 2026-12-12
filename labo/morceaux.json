@@ -2,6 +2,16 @@
   "_mode_emploi": "Liste des morceaux du Labo. Chaque entree : titre, fichier (chemin depuis la racine du site, ex. labo/audio/mon-morceau.mp3), categorie (originaux | remasterises | riffs), date (AAAA-MM-JJ, date de mise en ligne), duree (m:ss), note (une phrase), groupe (formation d'origine), annee (annee de creation du morceau, si connue). groupe et annee forment le sous-titre affiche sous le titre. Pour retirer un morceau, supprimer son entree et le fichier.",
   "morceaux": [
     {
+      "titre": "I want you",
+      "fichier": "labo/audio/i-want-you.mp3",
+      "categorie": "remasterises",
+      "date": "2026-12-12",
+      "duree": "3:22",
+      "note": "Un des morceaux les plus apprécié du public lors des concerts.",
+      "groupe": "Explicit",
+      "annee": "1992"
+    },
+    {
       "titre": "One Trip",
       "fichier": "labo/audio/one-trip.mp3",
       "categorie": "remasterises",

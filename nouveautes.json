@@ -5,6 +5,12 @@
     {
       "date": "2026-12-12",
       "type": "labo",
+      "texte": "Nouveau morceau dans Le Labo : I want you",
+      "url": "labo.html"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "labo",
       "texte": "Nouveau morceau dans Le Labo : One Trip",
       "url": "labo.html"
     },
