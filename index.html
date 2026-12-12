@@ -629,6 +629,15 @@
             </div>
         </section>
 
+        <!-- Note « Godji » : la version de Tony, corrections appliquees par Godji
+             (la demande part vers /api/correction, voir modifs.js) -->
+        <section class="mot-godji" id="mot-de-godji" aria-labelledby="mot-godji-titre">
+            <h2 id="mot-godji-titre">Avant-propos</h2>
+            <p class="mot-godji-texte">Petit avertissement : c'est ma version de l'histoire, rien d'officiel. Mes souvenirs sont parfois un peu flous, donc y'a sûrement des erreurs : des dates, des noms écorchés, des photos au mauvais endroit, des anecdotes un peu arrangées. Alors ne m'en veuillez pas, c'est fait avec le cœur ! Et si je me suis planté, dites-le-moi, on corrigera ça. Godji s'occupe des modifs, il a promis (enfin, je lui ai promis pour lui 😄).</p>
+            <p class="mot-godji-signature"><span class="godji-main" aria-hidden="true">🤘</span> Godji</p>
+            <button type="button" class="btn" data-godji>Signaler une correction</button>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -639,7 +648,8 @@
         <p class="footer-text" style="opacity:0.75; font-size:0.85rem; margin-top:10px;">
             Erblon Prod : la maison de production montée par le groupe — Saint-Erblon : le village mayennais où tout a commencé.
         </p>
-    </footer>
+            <p class="footer-godji"><span class="godji-main" aria-hidden="true">🤘</span> <a class="lien-godji" href="index.html#mot-de-godji" data-godji>Une erreur, une date fausse ? Signale-la à Godji</a></p>
+</footer>
 
     <!-- Notification Toast -->
     <div id="toast" style="position: fixed; bottom: 20px; right: 20px; background: var(--color-primary); color: white; padding: 15px 25px; border-radius: 4px; transform: translateY(150%); transition: transform 0.3s ease; z-index: 2000;">
@@ -871,5 +881,6 @@
     <script src="menu.js" defer></script>
     <script src="abonnement.js" defer></script>
     <script src="noel.js" defer></script>
+    <script src="modifs.js" defer></script>
 </body>
 </html>

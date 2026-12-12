@@ -899,3 +899,136 @@ footer {
 .formulaire-abonnement.envoye .form-group,
 .formulaire-abonnement.envoye .consentement,
 .formulaire-abonnement.envoye button[type=submit] { display: none; }
+
+/* --- Note « Godji » (avant-propos) et demande de correction ------------- */
+.mot-godji {
+    max-width: 900px;
+    margin: 0 auto 80px;
+    padding: 40px 30px;
+    background: var(--color-bg-light);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+}
+.mot-godji h2 {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 18px;
+}
+.mot-godji-texte { color: #d5d5d5; line-height: 1.85; font-size: 1.02rem; }
+.mot-godji-signature {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-primary);
+    font-size: 1.05rem;
+    margin: 18px 0 22px;
+}
+.godji-main {
+    display: inline-block;
+    font-size: 1.25em;
+    transform-origin: 50% 80%;
+    transition: transform 0.2s ease;
+}
+.mot-godji-signature:hover .godji-main,
+.lien-godji:hover .godji-main { transform: rotate(-14deg) translateY(-2px); }
+.lien-godji {
+    font-family: var(--font-body);
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    border-bottom: 1px dashed #6b6b6b;
+    padding: 0 0 2px;
+    font-size: inherit;
+    cursor: pointer;
+}
+.lien-godji:hover { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.footer-godji { margin-top: 18px; font-size: 0.9rem; color: var(--color-text-muted); }
+
+/* Fenetre de demande de correction (construite par modifs.js) */
+.godji-fond {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 5vh 1rem;
+    z-index: 2100;
+    overflow-y: auto;
+}
+.godji-boite {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    background: var(--color-bg-light);
+    border: 1px solid #333;
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    padding: 26px 24px 22px;
+}
+.godji-boite h3 {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.25rem;
+    color: #fff;
+    margin: 0 0 6px;
+}
+.godji-appel { color: #bbb; font-size: 0.95rem; margin-bottom: 18px; line-height: 1.6; }
+.godji-fermer {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.7rem;
+    line-height: 1;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+.godji-fermer:hover { color: var(--color-primary); }
+.godji-champ { margin-bottom: 12px; }
+.godji-champ label {
+    display: block;
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    margin-bottom: 5px;
+}
+.godji-champ input,
+.godji-champ select,
+.godji-champ textarea {
+    width: 100%;
+    background: #161616;
+    border: 1px solid #3a3a3a;
+    color: var(--color-text-main);
+    padding: 10px 12px;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+.godji-champ textarea { min-height: 110px; resize: vertical; }
+.godji-champ input:focus,
+.godji-champ select:focus,
+.godji-champ textarea:focus { outline: none; border-color: var(--color-primary); }
+.godji-duo { display: flex; gap: 12px; flex-wrap: wrap; }
+.godji-duo .godji-champ { flex: 1 1 200px; }
+.godji-fine { color: #8a8a8a; font-size: 0.85rem; margin: 2px 0 16px; line-height: 1.5; }
+.godji-champ-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.godji-actions { display: flex; align-items: center; gap: 16px; }
+.godji-actions .btn { padding: 12px 26px; font-size: 0.9rem; }
+.godji-etat { font-size: 0.95rem; line-height: 1.5; margin-top: 12px; }
+.godji-etat.ok { color: #8fd18f; }
+.godji-etat.erreur { color: #e08b7b; }
+.godji-etat.attente { color: #aaa; }
+@media (max-width: 520px) {
+    .mot-godji { padding: 26px 18px; margin-bottom: 50px; }
+    .godji-boite { padding: 20px 16px 18px; }
+}
+

@@ -632,6 +632,15 @@
             </div>
         </section>
 
+        <!-- Note "Godji": Tony's version of the story, corrections applied by Godji
+             (the request goes to /api/correction, see modifs.js) -->
+        <section class="mot-godji" id="mot-de-godji" aria-labelledby="mot-godji-titre">
+            <h2 id="mot-godji-titre">Foreword</h2>
+            <p class="mot-godji-texte">Small warning: this is my version of the story, nothing official. My memories are sometimes a bit blurry, so there are surely mistakes: wrong dates, misspelled names, photos in the wrong place, anecdotes slightly arranged. So don't hold it against me, it's done with heart! And if I got it wrong, tell me, we'll fix it. Godji takes care of the changes, he promised (well, I promised him on his behalf 😄).</p>
+            <p class="mot-godji-signature"><span class="godji-main" aria-hidden="true">🤘</span> Godji</p>
+            <button type="button" class="btn" data-godji>Report a correction</button>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -642,7 +651,8 @@
         <p class="footer-text" style="opacity:0.75; font-size:0.85rem; margin-top:10px;">
             Erblon Prod: the production company set up by the band — Saint-Erblon: the Mayenne village where it all started.
         </p>
-    </footer>
+            <p class="footer-godji"><span class="godji-main" aria-hidden="true">🤘</span> <a class="lien-godji" href="index.html#mot-de-godji" data-godji>A wrong date, a misspelled name? Tell Godji</a></p>
+</footer>
 
     <!-- Notification Toast -->
     <div id="toast" style="position: fixed; bottom: 20px; right: 20px; background: var(--color-primary); color: white; padding: 15px 25px; border-radius: 4px; transform: translateY(150%); transition: transform 0.3s ease; z-index: 2000;">
@@ -877,5 +887,6 @@
     <script src="../menu.js" defer></script>
     <script src="../abonnement.js" defer></script>
     <script src="../noel.js" defer></script>
+    <script src="../modifs.js" defer></script>
 </body>
 </html>
