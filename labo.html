@@ -602,25 +602,34 @@
 
         // En-tete de groupe : les annees de ses morceaux cote a cote, puis la
         // formation, pose UNE fois au-dessus de tous les morceaux du groupe.
+        // La CLE ignore casse, accents et espaces autour : « HELIUM », « Helium »,
+        // « helium » tombent dans le meme bloc (la saisie du depot peut varier).
+        // Le nom AFFICHE reste celui de la fiche, jamais la cle.
+        function cleGroupe(nom) {
+            return String(nom || '')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^A-Za-z0-9]+/g, ' ')
+                .trim().toLowerCase();
+        }
         function clePeriode(m) {
-            return m.groupe || '';
+            return cleGroupe(m.groupe);
         }
         // Annees du groupe dans l'ordre d'affichage (liste deja triee), sans doublon.
-        function anneesDuGroupe(liste, groupe) {
+        function anneesDuGroupe(liste, cle) {
             const vues = [];
             liste.forEach(m => {
-                if ((m.groupe || '') !== groupe) return;
+                if (cleGroupe(m.groupe) !== cle) return;
                 const a = m.annee || '—';
                 if (vues.indexOf(a) === -1) vues.push(a);
             });
             return vues.length ? vues : ['—'];
         }
-        function entetePeriode(groupe, annees) {
+        function entetePeriode(nom, annees) {
             return '<div class="groupe-titre">' +
                 '<span class="groupe-annees">' +
                     annees.map(a => '<span class="groupe-annee">' + a + '</span>').join('') +
                 '</span>' +
-                '<span class="groupe-nom">' + (groupe || SANS_PERIODE) + '</span>' +
+                '<span class="groupe-nom">' + (nom || SANS_PERIODE) + '</span>' +
                 '<span class="groupe-trait"></span>' +
                 '</div>';
         }
@@ -634,12 +643,12 @@
             const rang = m => { const a = parseInt(m.annee, 10); return isNaN(a) ? Infinity : a; };
             const rangGroupe = new Map();
             liste.forEach(m => {
-                const g = m.groupe || '';
+                const g = cleGroupe(m.groupe);
                 const r = rang(m);
                 if (!rangGroupe.has(g) || rangGroupe.get(g) < r) rangGroupe.set(g, r);
             });
             return liste
-                .map((m, i) => ({ m, i, rg: rangGroupe.get(m.groupe || '') }))
+                .map((m, i) => ({ m, i, rg: rangGroupe.get(cleGroupe(m.groupe)) }))
                 .sort((a, b) => (b.rg - a.rg) || (rang(b.m) - rang(a.m)) || (a.i - b.i))
                 .map(x => x.m);
         }
@@ -694,7 +703,7 @@
                 const i = morceaux.indexOf(m);
                 if (clePeriode(m) !== periodeCourante) {
                     periodeCourante = clePeriode(m);
-                    zoneListe.insertAdjacentHTML('beforeend', entetePeriode(periodeCourante, anneesDuGroupe(visibles, periodeCourante)));
+                    zoneListe.insertAdjacentHTML('beforeend', entetePeriode(m.groupe, anneesDuGroupe(visibles, periodeCourante)));
                 }
                 const d = document.createElement('div');
                 d.className = 'morceau' + (i === indexCourant ? ' en-lecture' : '');
