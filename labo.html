@@ -795,7 +795,7 @@ const questions = [
         { q: "De quel groupe fut inspiré le prénom du fils ainé de Loran", h: "c3334e9c038aac79f765c9eaf93edae51ad07b3c14670e9de8bd6e4c7f170be8" },
         { q: "Nom du musicien qui à jeté sa guitare encore branché pendant un concert", h: "223a97e66ce2a81442eeabbb56f7762689432895810868c6e63091405bca4a94" },
         { q: "Qui fut la victime de Loran lors d'une partie de baseball", h: "aedb71445fd9dbd8b0476dcd1c1c5d3780f9adb59344643bf2adeb7b55881408" },
-        { q: "ou était les meilleures pizzas d'après repetition", h: "4a8486029316ef8d8ad73d223fea6f049f3c6495b88ccf89e5ad6e0a8d04132d" },
+        { q: "ou était les meilleures pizzas d'après repetition", h: "4a8486029316ef8d8ad73d223fea6f049f3c6495b88ccf89e5ad6e0a8d04132d", alias: ["80a51911e171a132994c8ba34588a48a79f5db932e90f1fde0a1511824175948"] },
         { q: "nom de notre café préféré à chio", h: "476d574b5993b85b3c148ab94f547baf289f3d451584e7e1fc53766520c4ca1e" },
         { q: "Qui avait un rat en guise d'animal de compagnie", h: "be6c906f71630d2f7a3370d487f9b382d83add8b489f5c250c7612b4b68f2803" },
         { q: "Qui était Mister burn", h: "502913bfdd49eab564282dff101e6d167321237eeec66eedb2a438ed80fdeaa0" },
@@ -803,6 +803,14 @@ const questions = [
         { q: "Qui à pété son tendon en jouant de son instrument", h: "b193ce3c0dc5e1a8724e2c784e34968e79f44cd4eb009878e4e57860c2f052a7" },
         { q: "Qui chantait \"Petite boite\"", h: "9c3125a008064087e6d93acf34289862fd3a625256787183f3b05ed503050809" }
     ];
+
+// Une question peut accepter plusieurs reponses : h est la reponse de
+// reference, alias les variantes tolerees (meme normalisation, donc
+// accents/casse/ponctuation libres). Ne jamais ecrire une reponse en
+// clair ici : seule son empreinte a le droit de figurer dans la page.
+function empreintesAcceptees(q) {
+        return [q.h].concat(q.alias || []);
+    }
 
 function normaliser(texte) {
         return texte.normalize('NFD')
@@ -921,7 +929,7 @@ function sha256(texte) {
         if (!questionCourante) return;
         var donnee = normaliser(champReponse.value);
         if (!donnee) { message(statutQuestion, 'Écris une réponse.', false); return; }
-        if (sha256(donnee) === questionCourante.h) {
+        if (empreintesAcceptees(questionCourante).indexOf(sha256(donnee)) !== -1) {
             sauverCompteur();
             message(statutQuestion, 'Accès accordé.', true);
             setTimeout(ouvrirFormulaire, 350);
