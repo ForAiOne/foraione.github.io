@@ -900,7 +900,7 @@ footer {
 .formulaire-abonnement.envoye .consentement,
 .formulaire-abonnement.envoye button[type=submit] { display: none; }
 
-/* --- Note « Godji » (avant-propos) et demande de correction ------------- */
+/* --- Note « Goji » (avant-propos) et demande de correction ------------- */
 .mot-godji {
     max-width: 900px;
     margin: 0 auto 80px;
@@ -994,7 +994,7 @@ footer {
     cursor: pointer;
 }
 .godji-fermer:hover { color: var(--color-primary); }
-/* La conversation : les bulles de Godji a gauche, les reponses du visiteur a droite */
+/* La conversation : les bulles de Goji a gauche, les reponses du visiteur a droite */
 .godji-fil {
     display: flex;
     flex-direction: column;

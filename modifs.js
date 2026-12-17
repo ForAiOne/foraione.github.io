@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Demande de correction (« Godji ») - present sur les 10 pages du site.
-   Cree par Tony et Godji, decembre 2026.
+   Demande de correction (« Goji ») - present sur les 10 pages du site.
+   Cree par Tony et Goji, decembre 2026.
 
    Un seul fichier pour tout le site :
      - les liens/boutons marques [data-godji] ouvrent la conversation ;
@@ -8,7 +8,7 @@
        (index.html#mot-de-godji), donc la note reste atteignable ;
      - l'envoi part vers https://ubuntu.tail1ccb87.ts.net/api/correction
        (service abonnement/contact du VPS, point d'entree /correction).
-   Rien n'est publie automatiquement : Tony recoit la demande, Godji applique.
+   Rien n'est publie automatiquement : Tony recoit la demande, Goji applique.
 
    Tester sans publier : ouvrir une page avec ?godji=1 (la conversation s'ouvre seule).
    ========================================================================== */
@@ -21,8 +21,8 @@
     var TEXTES = {
         fr: {
             titre: 'Signaler une correction',
-            appel: "C'est la version de Tony, pas un document officiel. Une date fausse, un nom écorché, une photo au mauvais endroit ? Godji prend ta déposition.",
-            salut: "Salut, c'est Godji 🤘 Alors, c'est quoi la boulette ?",
+            appel: "C'est la version de Tony, pas un document officiel. Une date fausse, un nom écorché, une photo au mauvais endroit ? Goji prend ta déposition.",
+            salut: "Salut, c'est Goji 🤘 Alors, c'est quoi la boulette ?",
             natures: ['Une date', 'Un nom', 'Une photo', 'Une anecdote', 'Un lien', 'Autre chose'],
             valeurs: ['date', 'nom', 'photo', 'anecdote', 'lien', 'autre'],
             ou: "Où ça ? Je crois savoir — corrige si je me plante.",
@@ -37,8 +37,8 @@
             nom: 'Prénom (facultatif)',
             email: 'Email (facultatif, pour te répondre)',
             anonyme: 'Anonyme',
-            envoyer: 'Envoyer à Godji',
-            envoi: 'Godji lit ta correction…',
+            envoyer: 'Envoyer à Goji',
+            envoi: 'Goji lit ta correction…',
             fine: "Rien n'est publié automatiquement, et on ne garde que ce que tu écris ici.",
             fermer: 'Fermer',
             vide: 'Écris au moins quelques mots, même trois.',
@@ -49,8 +49,8 @@
         },
         en: {
             titre: 'Report a correction',
-            appel: "This is Tony's version of the story, nothing official. A wrong date, a misspelled name, a photo in the wrong place? Godji takes your statement.",
-            salut: "Hey, Godji here 🤘 So what's the slip-up?",
+            appel: "This is Tony's version of the story, nothing official. A wrong date, a misspelled name, a photo in the wrong place? Goji takes your statement.",
+            salut: "Hey, Goji here 🤘 So what's the slip-up?",
             natures: ['A date', 'A name', 'A photo', 'An anecdote', 'A link', 'Something else'],
             valeurs: ['date', 'nom', 'photo', 'anecdote', 'lien', 'autre'],
             ou: "Where? I think I know — fix me if I'm wrong.",
@@ -65,8 +65,8 @@
             nom: 'First name (optional)',
             email: 'Email (optional, so we can reply)',
             anonyme: 'Anonymous',
-            envoyer: 'Send to Godji',
-            envoi: 'Godji is reading your correction…',
+            envoyer: 'Send to Goji',
+            envoi: 'Goji is reading your correction…',
             fine: 'Nothing is published automatically, and we only keep what you type here.',
             fermer: 'Close',
             vide: 'Write at least a few words, even three.',
@@ -111,7 +111,7 @@
         if (fil) fil.scrollTop = fil.scrollHeight;
     }
 
-    function bulleGodji(texte, classe) {
+    function bulleGoji(texte, classe) {
         var rangee = document.createElement('div');
         rangee.className = 'godji-msg godji-msg-godji' + (classe ? ' ' + classe : '');
         var avatar = document.createElement('span');
@@ -195,7 +195,7 @@
 
     function demanderLieu() {
         setTimeout(function () {
-            bulleGodji(T.ou);
+            bulleGoji(T.ou);
             var bloc = zoneReponse('godji-lieu');
 
             var page = document.createElement('input');
@@ -236,7 +236,7 @@
 
     function demanderRecit() {
         setTimeout(function () {
-            bulleGodji(T.raconte);
+            bulleGoji(T.raconte);
             var bloc = zoneReponse('godji-recit');
 
             var texte = document.createElement('textarea');
@@ -278,7 +278,7 @@
 
     function demanderIdentite() {
         setTimeout(function () {
-            bulleGodji(T.blaze);
+            bulleGoji(T.blaze);
             var bloc = zoneReponse('godji-identite');
 
             var nom = document.createElement('input');
@@ -324,7 +324,7 @@
 
     /* --- L'envoi ---------------------------------------------------------- */
     function envoyer() {
-        var attente = bulleGodji(T.envoi, 'attente');
+        var attente = bulleGoji(T.envoi, 'attente');
 
         var donnees = new URLSearchParams();
         donnees.set('page', reponses.page);
@@ -449,7 +449,7 @@
         reponses = { nature: '', page: nomPage(), section: '', message: '', nom: '', email: '' };
         fond.hidden = false;
         document.documentElement.style.overflow = 'hidden';
-        bulleGodji(T.salut);
+        bulleGoji(T.salut);
         montrerChoixNature();
     }
 
