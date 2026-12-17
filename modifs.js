@@ -17,6 +17,8 @@
 
     var SERVICE = 'https://ubuntu.tail1ccb87.ts.net/api/correction';
     var LANGUE = (document.documentElement.lang || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+    // Les pages anglaises vivent dans /en/ : un seul cran a remonter pour images/.
+    var IMAGES = location.pathname.indexOf('/en/') !== -1 ? '../images/' : 'images/';
 
     var TEXTES = {
         fr: {
@@ -111,16 +113,36 @@
         if (fil) fil.scrollTop = fil.scrollHeight;
     }
 
+    // Pose un texte dans une bulle en remplacant chaque 🤘 par le GIF de Goji.
+    // Tout le reste passe par createTextNode : aucun HTML interprete.
+    function poserTexte(cible, texte) {
+        var morceaux = String(texte).split('🤘');
+        for (var i = 0; i < morceaux.length; i++) {
+            if (i > 0) {
+                var picto = document.createElement('img');
+                picto.className = 'godji-main godji-inline';
+                picto.src = IMAGES + 'Goji.gif';
+                picto.alt = '';
+                picto.setAttribute('aria-hidden', 'true');
+                cible.appendChild(picto);
+            }
+            if (morceaux[i]) cible.appendChild(document.createTextNode(morceaux[i]));
+        }
+    }
+
     function bulleGoji(texte, classe) {
         var rangee = document.createElement('div');
         rangee.className = 'godji-msg godji-msg-godji' + (classe ? ' ' + classe : '');
         var avatar = document.createElement('span');
         avatar.className = 'godji-avatar';
         avatar.setAttribute('aria-hidden', 'true');
-        avatar.textContent = '🤘';
+        var avatarImg = document.createElement('img');
+        avatarImg.src = IMAGES + 'Goji_wait.gif';
+        avatarImg.alt = '';
+        avatar.appendChild(avatarImg);
         var bulle = document.createElement('p');
         bulle.className = 'godji-bulle';
-        bulle.textContent = texte;
+        poserTexte(bulle, texte);
         rangee.appendChild(avatar);
         rangee.appendChild(bulle);
         fil.appendChild(rangee);
