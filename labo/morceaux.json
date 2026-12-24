@@ -2,6 +2,16 @@
   "_mode_emploi": "Liste des morceaux du Labo. Chaque entree : titre, fichier (chemin depuis la racine du site, ex. labo/audio/mon-morceau.mp3), categorie (originaux | remasterises | riffs), date (AAAA-MM-JJ, date de mise en ligne), duree (m:ss), note (une phrase), groupe (formation d'origine), annee (annee de creation du morceau, si connue). groupe et annee forment le sous-titre affiche sous le titre. Pour retirer un morceau, supprimer son entree et le fichier.",
   "morceaux": [
     {
+      "titre": "Tell me Why",
+      "fichier": "labo/audio/tell-me-why.mp3",
+      "categorie": "remasterises",
+      "date": "2026-12-24",
+      "duree": "2:24",
+      "note": "Une chanson typique du groupe, très jouée en concert.",
+      "groupe": "HELIUM",
+      "annee": "1996"
+    },
+    {
       "titre": "I want you",
       "fichier": "labo/audio/i-want-you.mp3",
       "categorie": "remasterises",
