@@ -365,6 +365,30 @@ section {
     opacity: 1;
 }
 
+/* --- Lecteur de la Discographie : lignes sans audio et ligne en cours --- */
+.track:not([data-mp3]) {
+    cursor: default;
+}
+
+.track:not([data-mp3]):hover {
+    color: #ccc;
+    padding-left: 0;
+}
+
+.track:not([data-mp3]):hover .play-icon {
+    opacity: 0;
+}
+
+.track.en-lecture,
+.track.en-lecture:hover {
+    color: var(--color-primary);
+    padding-left: 5px;
+}
+
+.track.en-lecture .play-icon {
+    opacity: 1;
+}
+
 /* --- CHRONOLOGIE (ZIGZAG) --- */
 .timeline {
     position: relative;
